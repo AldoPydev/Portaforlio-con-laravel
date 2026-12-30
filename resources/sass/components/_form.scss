@@ -1,0 +1,272 @@
+@use '../abstracts/variables' as *;
+
+.form-content {
+    width: 70%;
+    background-color: $section-bg;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: $borde-radial-big;
+    border: $borde-lineal;
+
+    //==== HEADER
+    .form-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        border-bottom: $borde-lineal;
+        padding: 10px;
+
+        .form-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: $color-primario;
+            color: $color-blanco;
+            font-size: $icon-size-2;
+            width: 40px;
+            height: 40px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .form-title {
+            color: $color-negro;
+            font-size: $subtitulo-size;
+            font-weight: 500;
+        }
+    }
+
+    .form-seccion-uno {
+        display: flex;
+        gap: 40px;
+        margin-top: 20px;
+
+        .upload-column {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        //==== IMAGEN
+        .img-upload {
+            width: 50%;
+            min-height: 260px;
+            border: 2px dashed #DADEDF;
+            border-radius: $borde-radial-big;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+
+            .foto-upload {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 10px;
+                color: $color-negro;
+                cursor: pointer;
+
+                .form-title {
+                    font-size: $enlaces-size;
+                }
+
+                .icon-upload {
+                    font-size: $icon-form;
+                }
+            }
+
+            .form-subtitle {
+                font-size: $subtext-size;
+                color: $inactivo-color;
+                text-align: center;
+            }
+
+            input[type="file"] {
+                display: none;
+            }
+
+            .d-none {
+                display: none;
+            }
+
+            .preview-wrapper {
+                width: 100%;
+                height: 100%;
+
+                &[hidden] {
+                    display: none;
+                }
+
+                #imgPreview {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    min-height: 240px;
+                    max-height: 320px;
+                    object-fit: cover;
+                    border-radius: $borde-radial;
+                }
+            }
+
+            &.has-preview {
+                padding: 0;
+                border-style: solid;
+                border-color: #DADEDF;
+
+                .foto-upload,
+                .form-subtitle {
+                    display: none;
+                }
+
+                .preview-wrapper {
+                    display: block;
+                }
+            }
+        }
+
+        .upload-actions {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-start;
+
+            button {
+                width: 150px;
+                margin-top: 10px;
+            }
+
+            #clearPreviewBtn {
+                margin-top: 10px;
+                text-decoration: none;
+                width: auto;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background-color: $color-primario;
+                color: $color-blanco;
+                font-weight: 500;
+                font-size: 1rem;
+                padding: 8px 16px;
+                border-radius: 50px;
+                border: none;
+                transition: background-color 0.3s ease, transform 0.2s ease;
+                cursor: pointer;
+
+                &[hidden] {
+                    display: none;
+                }
+
+                &:hover {
+                    background-color: $color-primario-oscuro;
+                }
+            }
+        }
+
+        .form-box-1 {
+            width: 50%;
+
+            .form-input {
+                background: $input-color;
+                padding: 10px;
+                color: $color-negro;
+                width: 100%;
+                height: 40px;
+                border-radius: $borde-radial;
+                border: $borde-lineal;
+                margin: 10px 0;
+            }
+        }
+    }
+
+    .form-box-2 {
+        margin: 30px;
+
+        .form-item {
+            margin-bottom: 20px;
+
+            .form-date {
+                font-family: 'Poppins', sans-serif;
+                background: $input-color;
+                padding: 10px;
+                color: $color-negro;
+                height: 40px;
+                border-radius: $borde-radial;
+                border: $borde-lineal;
+                margin: 10px 0px 10px 0px;
+            }
+
+            .show-galeria {
+                margin: 10px 0px;
+                display: grid;
+                grid-gap: 1.25rem;
+                grid-auto-rows: 14rem;
+                grid-auto-flow: dense;
+                grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+
+                .gallery-actions {
+                    margin: 10px;
+                }
+            }
+
+            .field-group {
+                margin-top: 30px;
+
+                .field-label {
+                    font-size: $subtext-size;
+                }
+            }
+        }
+
+        textarea {
+            font-family: 'Poppins', sans-serif;
+            background: $input-color;
+            padding: 10px;
+            color: $color-negro;
+            width: 100%;
+            border-radius: $borde-radial;
+            border: $borde-lineal;
+            margin-top: 10px;
+        }
+    }
+}
+
+
+
+// ====== MENOR A 1150PX
+@media screen and (max-width: 1200px) {
+    .form-content {
+        width: 90%;
+
+        .form-seccion-uno {
+            flex-wrap: wrap;
+            gap: 20px;
+
+            .img-upload,
+            .form-box-1 {
+                width: 100%;
+            }
+        }
+
+        .form-box-2 {
+            margin: 20px 0 0;
+        }
+
+        .form-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            a,
+            button {
+                width: 100%;
+            }
+        }
+    }
+}

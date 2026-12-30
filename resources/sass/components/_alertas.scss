@@ -1,0 +1,8 @@
+@use '../abstracts/variables' as *;
+
+// Solo Text Error
+
+.text-error {
+    color: $botton-warning-bg;
+    font-size: $subtitulo-size;
+}

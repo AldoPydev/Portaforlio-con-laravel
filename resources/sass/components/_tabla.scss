@@ -1,0 +1,161 @@
+@use '../abstracts/variables' as *;
+
+.content-table {
+    margin: 30px auto;
+    width: 90%;
+    height: 100vh;
+
+
+    .table-view {
+        width: 100%;
+        margin: 30px auto;
+        padding: 20px;
+        background-color: $section-bg;
+        border: $borde-lineal;
+        border-radius: $borde-radial-big;
+
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            h2 {
+                margin: 0;
+                font-size: 24px;
+            }
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+            thead {
+                background-color: $color-primario;
+                color: $color-blanco;
+                border-top-left-radius: $borde-radial;
+                border-top-right-radius: $borde-radial;
+
+            }
+
+            th,
+            td {
+                text-align: center;
+                padding: 12px 16px;
+            }
+
+            .icon-accions {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+
+                .icon-primary,
+                .icon-danger {
+                    width: 50px;
+                    background: $inactivo-bg;
+                    color: $inactivo-color;
+                    display: flex;
+                    justify-content: center;
+                    font-size: 16px;
+                    padding: 7px 15px;
+                    border-radius: 50px;
+                    transition: 0.3s ease;
+                    cursor: pointer;
+                }
+
+                .icon-primary:hover {
+                    background: $botton-bg-edit;
+                    color: $color-primario-oscuro;
+                    transition: 0.3s ease;
+                }
+
+                .icon-danger:hover {
+                    background: $botton-bg-delete;
+                    color: $botton-warning-bg;
+                    transition: 0.3s ease;
+                }
+            }
+
+            .toggle-btn {
+                display: none;
+            }
+
+            /* Mobile Responsive Table */
+            @media (max-width: 768px) {
+
+                table,
+                thead,
+                tbody,
+                th,
+                td,
+                tr {
+                    display: block;
+                    width: 100%;
+                }
+
+                thead {
+                    display: none;
+                }
+
+                tr {
+                    margin-bottom: 20px;
+                    background: #fff;
+                    border: 1px solid #ddd;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                    padding: 12px;
+
+                    td {
+                        position: relative;
+                        padding: 10px 16px;
+                        display: none;
+
+                        &[data-label="ID"] {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            font-weight: 600;
+
+                            .toggle-btn {
+                                display: inline-block;
+                                cursor: pointer;
+                                margin-left: 10px;
+                                transition: transform 0.3s;
+                            }
+                        }
+                    }
+
+                    &.open {
+                        td {
+                            display: flex;
+                            justify-content: flex-end;
+                            text-align: right;
+
+                            &::before {
+                                content: attr(data-label);
+                                position: absolute;
+                                left: 16px;
+                                font-weight: 600;
+                                color: #666;
+                                text-align: left;
+                            }
+
+                            &[data-label="ID"] .toggle-btn {
+                                transform: rotate(180deg);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+
+
+    }
+}

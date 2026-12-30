@@ -1,0 +1,211 @@
+@use '../abstracts/variables' as *;
+
+//======== INDEX ESTUDIO ========
+.study-container {
+    width: 90%;
+    margin: 30px auto;
+    display: grid;
+    grid-gap: 1.25rem;
+    grid-auto-rows: 14rem;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+
+    .study-item {
+        background-color: $section-bg;
+        display: flex;
+        gap: 15px;
+        border-radius: $borde-radial-big;
+        padding: 7px;
+
+        .study-img,
+        .study-content {
+            width: 50%;
+        }
+
+        hr {
+            border: $borde-lineal;
+            width: 100%;
+            margin: 5px 0px;
+        }
+
+        .study-descripcion {
+            width: 100%;
+            height: 100px;
+            display: inline-block;
+        }
+
+        .study-buttons {
+            display: flex;
+            width: 100%;
+            justify-content: end;
+            gap: 15px;
+            padding-right: 10px;
+
+            .admin-button {
+                display: flex;
+                gap: 15px;
+            }
+
+            .link-icon {
+                font-size: 2rem;
+            }
+        }
+
+    }
+
+}
+
+
+//======== INDEX EJERCICIO ========
+.traini-container {
+    width: 90%;
+    margin: 30px auto;
+    display: grid;
+    grid-gap: 1.25rem;
+    grid-auto-rows: auto;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+
+    .traini-card {
+        position: relative;
+        width: 100%;
+        min-height: 420px;
+        border-radius: $borde-radial-big ;
+        border: 5px solid $color-blanco;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+
+        &__bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        // Degradado y desenfoque progresivo para mejorar la lectura del texto
+        &__overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0) 35%,
+                    rgba(45, 44, 44, 0.75) 65%,
+                    rgba(35, 28, 24, 0.95) 100%);
+            backdrop-filter: blur(8px);
+            mask-image: linear-gradient(to bottom, transparent 40%, black 70%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 40%, black 70%);
+        }
+    }
+
+    .traini-card-content {
+        position: relative;
+        z-index: 3;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .-traini-card-title {
+        margin: 0 0 12px;
+        color: $color-blanco;
+        font-size: $titulo-size;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+
+    .traini-card-description {
+        margin: 0 0 24px;
+        color: $color-blanco;
+        font-size: $subtext-size;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .btn-traini {
+        width: 100%;
+
+        .traini-card-icon {
+            font-size: 2rem;
+        }
+
+    }
+
+}
+
+
+//======== INDEX PROYECTOS ========
+.project-container {
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    display: grid;
+    grid-gap: 1.25rem;
+    grid-auto-rows: 14rem;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+
+    .project-card {
+        width: 100%;
+        height: 100%;
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            border-radius: $borde-radial-big;
+            position: absolute;
+            top: 0;
+            left: 0;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 1;
+        }
+
+        .project-card-body {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            padding: 24px 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            box-sizing: border-box;
+            border-radius: $borde-radial-big;
+            border: 5px solid $color-blanco;
+
+            // Degradado suave en la zona inferior
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0) 80%);
+
+            .project-card-link {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                justify-content: space-between;
+
+                .project-card-info {
+                    h3 {
+                        color: $color-blanco;
+                        font-size: $enlaces-size;
+                        font-weight: 500;
+                        margin: 0 0 2px 0;
+                    }
+
+                    h5 {
+                        color: $color-blanco;
+                        font-weight: 400;
+                    }
+                }
+
+                .project-card-icon {
+                    font-size: 2rem;
+                }
+            }
+        }
+    }
+}

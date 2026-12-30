@@ -1,0 +1,229 @@
+@use '../abstracts/variables' as *;
+
+.prueba-contenedor {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    background-color: $section-bg;
+}
+
+//=== Boton PRIMARIO
+.btn-primary {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: $color-primario;
+    color: $color-blanco;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $color-primario-oscuro;
+    }
+
+}
+
+//=== Boton PRIMARIO LIGHT
+.btn-primary-light {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: $botton-bg-edit;
+    color: $color-primario;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $botton-bg-edit;
+    }
+
+}
+
+//=== Boton CANCELAR
+.btn-white {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: $color-blanco;
+    color: $color-semioscuro;
+    border: 2px solid $inactivo-bg;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $color-blanco;
+        color: $color-primario;
+    }
+
+}
+
+//=== Boton ELIMINAR
+.btn-warning {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: $botton-bg-delete;
+    border: 2px solid $botton-warning-bg;
+    color: $botton-warning-bg;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $botton-bg-delete-hover;
+    }
+
+}
+
+//=== Boton ENVIAR
+.btn-send {
+    text-decoration: none;
+    border: none;
+    width: 100%;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: $color-primario;
+    color: $color-blanco;
+    font-weight: 500;
+    font-size: 1.25rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $color-primario-oscuro;
+    }
+
+}
+
+//=== Boton EDITAR
+.link-edit {
+    background-color: $inactivo-bg;
+    color: $inactivo-color;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: $botton-bg-edit;
+        color: $color-primario;
+    }
+}
+
+
+//=== Boton ELIMINAR
+.link-delete {
+    background-color: $inactivo-bg;
+    color: $inactivo-color;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: $botton-bg-delete;
+        color: $botton-warning-bg;
+    }
+}
+
+//=== Boton Volver
+.btn-back {
+    text-decoration: none;
+    width: 130px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: $color-blanco;
+    border: 2px solid $inactivo-color;
+    color: $inactivo-color;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        border: 2px solid $color-primario-oscuro;
+        color: $color-primario;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ==== RESPONSIVE
+@media screen and (min-width: 1200px) {
+
+    .show-buttons,
+    .form-buttons {
+        margin: 20px;
+        display: flex;
+        justify-content: end;
+        gap: 15px;
+    }
+
+}

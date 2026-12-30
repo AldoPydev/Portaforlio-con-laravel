@@ -1,0 +1,78 @@
+@use '../abstracts/variables' as *;
+
+:root {
+    interpolate-size: allow-keywords;
+}
+
+.acordeon-container {
+    width: 100%;
+    margin: 50px auto;
+    background-color: $section-bg;
+    border-radius: $borde-radial-big;
+    border: $borde-lineal;
+
+    .acordeon-borde {
+        border-bottom: $borde-lineal;
+    }
+
+    .acordeon {
+
+        .acordeon-item {
+            overflow: hidden;
+
+            &.is-open {
+
+                .acordeon-collapse {
+                    grid-template-rows: 1fr;
+                }
+
+                .acordeon-content {
+                    padding: 30px 20px;
+                    opacity: 1;
+                }
+
+                .acordeon-icon {
+                    transform: rotate(180deg);
+                }
+            }
+
+            .acordeon-header {
+                list-style: none;
+                font-size: 20px;
+                font-weight: 500;
+                padding: 20px 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                cursor: pointer;
+
+                &::-webkit-details-marker {
+                    display: none;
+                }
+            }
+
+            .acordeon-icon {
+                font-size: 1.75rem;
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .acordeon-collapse {
+                display: grid;
+                grid-template-rows: 0fr;
+                transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .acordeon-content {
+                overflow: hidden;
+                padding: 0 20px;
+                font-size: 16px;
+                color: black;
+                background-color: $inactivo-bg;
+                opacity: 0;
+                transition:
+                    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.24s ease;
+            }
+        }
+    }
+}

@@ -1,0 +1,117 @@
+@use '../abstracts/variables' as *;
+
+.show-container {
+    margin: 30px auto;
+    width: 90%;
+    background: $section-bg;
+    padding: 10px;
+    border-radius: $borde-radial-big;
+
+    .show-header {
+        margin: auto;
+        width: 100%;
+        height: 350px;
+        border-radius: $borde-radial-big;
+
+    }
+
+    .info-back {
+        margin: 20px;
+        color: $color-negro;
+        display: flex;
+        font-size: $text-size;
+        padding: 7px;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .show-body {
+        margin: 30px;
+
+        .show-info {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+
+            .info-plataforma,
+            .info-fecha {
+                display: flex;
+                font-size: $text-size;
+                padding: 7px;
+                border: $borde-lineal;
+                border-radius: 50px;
+                align-items: center;
+                gap: 5px;
+            }
+        }
+
+        .info-descripcion,
+        .info-proyecto {
+            display: flex;
+            font-size: $subtitulo-size;
+            font-weight: 500;
+            padding: 7px;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .show-galeria {
+            display: grid;
+
+            grid-gap: 1.25rem;
+            grid-auto-rows: 14rem;
+            grid-auto-flow: dense;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+        }
+
+        .show-description,
+        .show-content {
+            margin-top: 50px;
+        }
+
+        .show-content {
+            width: 100%;
+            border-radius: $borde-radial;
+            border: $borde-lineal;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            .btn-primary {
+                width: 280px;
+
+                .link-icon {
+                    font-size: $icon-size-2;
+                }
+            }
+        }
+
+        .show-buttons {
+            display: flex;
+            justify-content: end;
+            gap: 20px;
+            margin: 20px 0px;
+
+        }
+
+    }
+}
+
+// ====== MENOR A 1150PX
+@media screen and (max-width: 1150px) {
+
+    .show-info {
+        flex-direction: column;
+    }
+
+    .show-buttons {
+        flex-direction: column;
+        margin-top: 50px;
+
+        a {
+            width: 100%;
+        }
+    }
+
+}

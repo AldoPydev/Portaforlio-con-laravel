@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as *;
+
+// ====== MAYOR A 1150PX
+@media screen and (min-width: 1150px) {
+
+    .content-correo {
+        width: 90%;
+        margin: auto;
+
+
+
+        .correo-body {
+            margin-top: 30px;
+            background-color: $section-bg;
+            color: $color-negro;
+            border-radius: $borde-radial-big;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+
+            .mensaje-right,
+            .mensaje-left {
+                width: 100%;
+            }
+
+        }
+
+    }
+}
+
+
+// ====== MENOR A 1150PX
+@media screen and (max-width: 1150px) {
+
+
+
+
+    // ====== CORREO INDEX
+
+
+}

@@ -1,0 +1,28 @@
+// ====== VARIABLES Y ESTILOS GLOBALES
+@use 'abstracts/variables' as *;
+@use 'abstracts/global' as *;
+
+// ====== IMPORTAR COMPONENTES
+@use 'components/navbar';
+@use 'components/tabla';
+@use 'components/botones';
+@use 'components/alertModal';
+@use 'components/formUser';
+@use 'components/form';
+@use 'components/acordeon';
+@use 'components/animaciones';
+@use 'components/alertas';
+@use 'components/dropdown';
+
+// ====== IMPORTAR PAGES
+@use 'pages/home';
+@use 'pages/dashboard';
+@use 'pages/login';
+@use 'pages/contact';
+@use 'pages/show';
+@use 'pages/correo';
+@use 'pages/indexContent';
+
+
+// ====== IMPORTAR TIPOGRAFIA
+@import url('https://googleapis.com');
